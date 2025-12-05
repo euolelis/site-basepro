@@ -1,19 +1,17 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Scroll Suave para links internos
+    
+    // 1. Scroll Suave
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
-            document.querySelector(this.getAttribute('href')).scrollIntoView({
-                behavior: 'smooth'
-            });
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
         });
     });
 
-    // Animação de Fade-In ao rolar (Scroll Reveal simples)
-    const observerOptions = {
-        threshold: 0.1
-    };
-
+    // 2. Animação de Entrada (Fade In)
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -21,34 +19,26 @@ document.addEventListener('DOMContentLoaded', () => {
                 entry.target.style.transform = "translateY(0)";
             }
         });
-    }, observerOptions);
+    }, { threshold: 0.1 });
 
-    // Seleciona todos os cards e seções para animar
-    const elementsToAnimate = document.querySelectorAll('.card, .card-dark, .card-glass, .section-header, .dark-panel');
+    // Elementos para animar
+    const animatedElements = document.querySelectorAll('.card, .section-header, .panel-dark, .phone-mockup, .benefit-item');
     
-    elementsToAnimate.forEach(el => {
+    animatedElements.forEach(el => {
         el.style.opacity = "0";
-        el.style.transform = "translateY(30px)";
+        el.style.transform = "translateY(20px)";
         el.style.transition = "all 0.6s ease-out";
         observer.observe(el);
     });
+
+    // 3. Popup do WhatsApp (Delay de 4s)
+    setTimeout(() => {
+        const popup = document.getElementById('wa-popup');
+        if(popup) popup.classList.add('show');
+    }, 4000);
 });
-// Função para fechar o popup manualmente
+
+// Função global para fechar popup
 function closePopup() {
     document.getElementById('wa-popup').classList.remove('show');
 }
-
-// Lógica para mostrar o popup automaticamente
-document.addEventListener('DOMContentLoaded', () => {
-    // Espera 4 segundos (4000ms) e mostra a mensagem
-    setTimeout(() => {
-        const popup = document.getElementById('wa-popup');
-        if(popup) {
-            popup.classList.add('show');
-            
-            // Toca um somzinho de notificação (opcional, mas aumenta conversão)
-            // const audio = new Audio('caminho-do-som.mp3'); 
-            // audio.play().catch(e => console.log("Audio bloqueado pelo navegador"));
-        }
-    }, 4500);
-});
