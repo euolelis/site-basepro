@@ -1,44 +1,64 @@
+/**
+ * @file Main script for BasePro landing page functionality.
+ * @description Handles element animations on scroll and the WhatsApp widget logic.
+ * Optimized for performance by removing redundant smooth-scroll scripts and CSS injection.
+ */
+
 document.addEventListener('DOMContentLoaded', () => {
+
+    /**
+     * ------------------------------------------------------------------
+     * 1. FADE-IN ANIMATION ON SCROLL (Intersection Observer)
+     * ------------------------------------------------------------------
+     * Uses the Intersection Observer API to toggle CSS classes.
+     * Styles are now defined in style.css to prevent FOUC (Flash of Unstyled Content).
+     */
+    const animatedElements = document.querySelectorAll('.fade-on-scroll');
     
-    // 1. Scroll Suave
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth' });
-            }
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target); // Stop observing after animation runs once
+                }
+            });
+        }, { 
+            threshold: 0.15, // Trigger when 15% of element is visible
+            rootMargin: "0px 0px -50px 0px" // Offset to trigger slightly before bottom
         });
-    });
 
-    // 2. Animação de Entrada (Fade In)
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = "1";
-                entry.target.style.transform = "translateY(0)";
-            }
+        animatedElements.forEach(element => {
+            observer.observe(element);
         });
-    }, { threshold: 0.1 });
+    } else {
+        // Fallback for very old browsers: show elements immediately
+        animatedElements.forEach(element => element.classList.add('is-visible'));
+    }
 
-    // Elementos para animar
-    const animatedElements = document.querySelectorAll('.card, .section-header, .panel-dark, .phone-mockup, .benefit-item');
-    
-    animatedElements.forEach(el => {
-        el.style.opacity = "0";
-        el.style.transform = "translateY(20px)";
-        el.style.transition = "all 0.6s ease-out";
-        observer.observe(el);
-    });
+    /**
+     * ------------------------------------------------------------------
+     * 2. WHATSAPP WIDGET LOGIC
+     * ------------------------------------------------------------------
+     * Manages the delayed appearance of the WhatsApp popup and handles
+     * the closing functionality.
+     */
+    const waPopup = document.getElementById('wa-popup');
+    const waCloseButton = document.getElementById('wa-close-btn');
 
-    // 3. Popup do WhatsApp (Delay de 4s)
-    setTimeout(() => {
-        const popup = document.getElementById('wa-popup');
-        if(popup) popup.classList.add('show');
-    }, 4000);
+    if (waPopup) {
+        // Delay popup appearance to not annoy user immediately
+        setTimeout(() => {
+            requestAnimationFrame(() => {
+                waPopup.classList.add('show');
+            });
+        }, 4000); // 4 seconds delay
+    }
+
+    if (waCloseButton && waPopup) {
+        waCloseButton.addEventListener('click', (e) => {
+            e.stopPropagation(); // Prevent triggering other click events
+            waPopup.classList.remove('show');
+        });
+    }
 });
-
-// Função global para fechar popup
-function closePopup() {
-    document.getElementById('wa-popup').classList.remove('show');
-}
