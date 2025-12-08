@@ -251,3 +251,44 @@ h4 { font-size: 1.1rem; margin-bottom: 0.5rem; font-weight: 700; }
     
     .bar-cta { flex-direction: column; text-align: center; }
 }
+/* ============================================= */
+/* 7. PRIVACY POLICY PAGE STYLES                 */
+/* ============================================= */
+.policy-content {
+    padding-block: 4rem;
+    max-width: 800px;
+    color: var(--color-text-light);
+}
+
+.policy-content h1 {
+    color: var(--color-red-light);
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.policy-content .last-updated {
+    color: var(--color-text-muted);
+    margin-bottom: 3rem;
+    font-style: italic;
+}
+
+.policy-content h2 {
+    color: #fff;
+    font-size: 1.5rem;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid var(--color-red-light);
+    padding-left: 1rem;
+}
+
+.policy-content p, .policy-content li {
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #e5e7eb;
+}
+
+.policy-content ul {
+    margin-left: 1.5rem;
+    margin-bottom: 1.5rem;
+}
